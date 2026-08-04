@@ -60,18 +60,10 @@ int_fast32_t
     sig = uA.s.signif;
     /*------------------------------------------------------------------------
     *------------------------------------------------------------------------*/
-#if (i32_fromNaN != i32_fromPosOverflow) || (i32_fromNaN != i32_fromNegOverflow)
     if ( (exp == 0x7FFF) && (sig & UINT64_C( 0x7FFFFFFFFFFFFFFF )) ) {
-#if (i32_fromNaN == i32_fromPosOverflow)
-        sign = 0;
-#elif (i32_fromNaN == i32_fromNegOverflow)
-        sign = 1;
-#else
         softfloat_raiseFlags( softfloat_flag_invalid );
         return i32_fromNaN;
-#endif
     }
-#endif
     /*------------------------------------------------------------------------
     *------------------------------------------------------------------------*/
     shiftDist = 0x4032 - exp;

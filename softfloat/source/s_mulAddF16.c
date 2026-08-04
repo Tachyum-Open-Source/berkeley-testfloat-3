@@ -197,6 +197,12 @@ float16_t
     /*------------------------------------------------------------------------
     *------------------------------------------------------------------------*/
  infProdArg:
+#ifdef cNaNprecedence
+    if ( ((expC == 0x1F) && sigC) ) {
+        uiZ = 0;
+        goto propagateNaN_ZC;
+    }
+#endif
     if ( magBits ) {
         uiZ = packToF16UI( signProd, 0x1F, 0 );
         if ( expC != 0x1F ) goto uiZ;

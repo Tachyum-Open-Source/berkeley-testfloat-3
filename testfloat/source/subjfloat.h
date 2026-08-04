@@ -489,12 +489,12 @@ float64_t subj_f128M_to_f64( const float128_t * );
 void subj_f128M_to_extF80M( const float128_t *, extFloat80_t * );
 #endif
 
-void subj_f128M_roundToInt_r_near_even( const float128_t, float128_t * );
-void subj_f128M_roundToInt_r_minMag( const float128_t, float128_t * );
-void subj_f128M_roundToInt_r_min( const float128_t, float128_t * );
-void subj_f128M_roundToInt_r_max( const float128_t, float128_t * );
-void subj_f128M_roundToInt_r_near_maxMag( const float128_t, float128_t * );
-void subj_f128M_roundToInt_x( const float128_t, float128_t * );
+void subj_f128M_roundToInt_r_near_even( const float128_t *, float128_t * );
+void subj_f128M_roundToInt_r_minMag( const float128_t *, float128_t * );
+void subj_f128M_roundToInt_r_min( const float128_t *, float128_t * );
+void subj_f128M_roundToInt_r_max( const float128_t *, float128_t * );
+void subj_f128M_roundToInt_r_near_maxMag( const float128_t *, float128_t * );
+void subj_f128M_roundToInt_x( const float128_t *, float128_t * );
 void subj_f128M_add( const float128_t *, const float128_t *, float128_t * );
 void subj_f128M_sub( const float128_t *, const float128_t *, float128_t * );
 void subj_f128M_mul( const float128_t *, const float128_t *, float128_t * );

@@ -168,6 +168,66 @@ int_fast64_t subj_f32_to_i64_rx_minMag( float32_t a )
 
 }
 
+float32_t subj_f32_roundToInt_r_near_even( float32_t a )
+{
+    union f32_f uA, uZ;
+
+    uA.f32 = a;
+    uZ.f = __builtin_roundevenf(uA.f);
+    return uZ.f32;
+
+}
+
+float32_t subj_f32_roundToInt_r_near_maxMag( float32_t a )
+{
+    union f32_f uA, uZ;
+
+    uA.f32 = a;
+    uZ.f = __builtin_roundf(uA.f);
+    return uZ.f32;
+
+}
+
+float32_t subj_f32_roundToInt_r_minMag( float32_t a )
+{
+    union f32_f uA, uZ;
+
+    uA.f32 = a;
+    uZ.f = __builtin_truncf(uA.f);
+    return uZ.f32;
+
+}
+
+float32_t subj_f32_roundToInt_r_min( float32_t a )
+{
+    union f32_f uA, uZ;
+
+    uA.f32 = a;
+    uZ.f = __builtin_floorf(uA.f);
+    return uZ.f32;
+
+}
+
+float32_t subj_f32_roundToInt_r_max( float32_t a )
+{
+    union f32_f uA, uZ;
+
+    uA.f32 = a;
+    uZ.f = __builtin_ceilf(uA.f);
+    return uZ.f32;
+
+}
+
+float32_t subj_f32_roundToInt_x( float32_t a )
+{
+    union f32_f uA, uZ;
+
+    uA.f32 = a;
+    uZ.f = __builtin_rintf(uA.f);
+    return uZ.f32;
+
+}
+
 float32_t subj_f32_add( float32_t a, float32_t b )
 {
     union f32_f uA, uB, uZ;
@@ -230,6 +290,17 @@ float32_t subj_f32_div( float32_t a, float32_t b )
 
 }
 
+float32_t subj_f32_rem( float32_t a, float32_t b )
+{
+    union f32_f uA, uB, uZ;
+
+    uA.f32 = a;
+    uB.f32 = b;
+    uZ.f = remainderf( uA.f, uB.f );
+    return uZ.f32;
+
+}
+
 #ifdef __STDC_VERSION__
 #if 199901L <= __STDC_VERSION__
 
@@ -256,6 +327,16 @@ bool subj_f32_eq( float32_t a, float32_t b )
 
 }
 
+bool subj_f32_eq_signaling( float32_t a, float32_t b )
+{
+    union f32_f uA, uB;
+
+    uA.f32 = a;
+    uB.f32 = b;
+    return iseqsig( uA.f, uB.f );
+
+}
+
 bool subj_f32_le( float32_t a, float32_t b )
 {
     union f32_f uA, uB;
@@ -263,6 +344,16 @@ bool subj_f32_le( float32_t a, float32_t b )
     uA.f32 = a;
     uB.f32 = b;
     return (uA.f <= uB.f);
+
+}
+
+bool subj_f32_le_quiet( float32_t a, float32_t b )
+{
+    union f32_f uA, uB;
+
+    uA.f32 = a;
+    uB.f32 = b;
+    return islessequal( uA.f, uB.f );
 
 }
 
@@ -276,8 +367,322 @@ bool subj_f32_lt( float32_t a, float32_t b )
 
 }
 
+bool subj_f32_lt_quiet( float32_t a, float32_t b )
+{
+    union f32_f uA, uB;
+
+    uA.f32 = a;
+    uB.f32 = b;
+    return isless( uA.f, uB.f );
+
+}
+
 /*----------------------------------------------------------------------------
 *----------------------------------------------------------------------------*/
+
+#ifdef FLOAT16
+
+union f16_h { float16_t f16; __fp16 h; };
+
+float16_t subj_ui32_to_f16( uint32_t a )
+{
+    union f16_h uZ;
+
+    uZ.h = a;
+    return uZ.f16;
+
+}
+
+float16_t subj_ui64_to_f16( uint64_t a )
+{
+    union f16_h uZ;
+
+    uZ.h = a;
+    return uZ.f16;
+
+}
+
+float16_t subj_i32_to_f16( int32_t a )
+{
+    union f16_h uZ;
+
+    uZ.h = a;
+    return uZ.f16;
+
+}
+
+float16_t subj_i64_to_f16( int64_t a )
+{
+    union f16_h uZ;
+
+    uZ.h = a;
+    return uZ.f16;
+
+}
+
+float16_t subj_f32_to_f16( float32_t a )
+{
+    union f32_f uA;
+    union f16_h uZ;
+
+    uA.f32 = a;
+    uZ.h = uA.f;
+    return uZ.f16;
+
+}
+
+uint_fast32_t subj_f16_to_ui32_rx_minMag( float16_t a )
+{
+    union f16_h uA;
+
+    uA.f16 = a;
+    return (uint32_t) uA.h;
+
+}
+
+uint_fast64_t subj_f16_to_ui64_rx_minMag( float16_t a )
+{
+    union f16_h uA;
+
+    uA.f16 = a;
+    return (uint64_t) uA.h;
+
+}
+
+int_fast32_t subj_f16_to_i32_rx_minMag( float16_t a )
+{
+    union f16_h uA;
+
+    uA.f16 = a;
+    return (int32_t) uA.h;
+
+}
+
+int_fast64_t subj_f16_to_i64_rx_minMag( float16_t a )
+{
+    union f16_h uA;
+
+    uA.f16 = a;
+    return (int64_t) uA.h;
+
+}
+
+float32_t subj_f16_to_f32( float16_t a )
+{
+    union f16_h uA;
+    union f32_f uZ;
+
+    uA.f16 = a;
+    uZ.f = uA.h;
+    return uZ.f32;
+
+}
+
+float16_t subj_f16_roundToInt_r_near_even( float16_t a )
+{
+    union f16_h uA, uZ;
+
+    uA.f16 = a;
+    uZ.h = __builtin_roundevenf(uA.h);
+    return uZ.f16;
+
+}
+
+float16_t subj_f16_roundToInt_r_near_maxMag( float16_t a )
+{
+    union f16_h uA, uZ;
+
+    uA.f16 = a;
+    uZ.h = __builtin_roundf(uA.h);
+    return uZ.f16;
+
+}
+
+float16_t subj_f16_roundToInt_r_minMag( float16_t a )
+{
+    union f16_h uA, uZ;
+
+    uA.f16 = a;
+    //uZ.h = __builtin_truncf16(uA.h);
+    uZ.h = __builtin_truncf(uA.h);
+    return uZ.f16;
+
+}
+
+float16_t subj_f16_roundToInt_r_min( float16_t a )
+{
+    union f16_h uA, uZ;
+
+    uA.f16 = a;
+    uZ.h = __builtin_floorf(uA.h);
+    return uZ.f16;
+
+}
+
+float16_t subj_f16_roundToInt_r_max( float16_t a )
+{
+    union f16_h uA, uZ;
+
+    uA.f16 = a;
+    uZ.h = __builtin_ceilf(uA.h);
+    return uZ.f16;
+
+}
+
+float16_t subj_f16_roundToInt_x( float16_t a )
+{
+    union f16_h uA, uZ;
+
+    uA.f16 = a;
+    uZ.h = __builtin_rintf(uA.h);
+    return uZ.f16;
+
+}
+
+float16_t subj_f16_add( float16_t a, float16_t b )
+{
+    union f16_h uA, uB, uZ;
+
+    uA.f16 = a;
+    uB.f16 = b;
+    uZ.h = uA.h + uB.h;
+    return uZ.f16;
+
+}
+
+float16_t subj_f16_sub( float16_t a, float16_t b )
+{
+    union f16_h uA, uB, uZ;
+
+    uA.f16 = a;
+    uB.f16 = b;
+    uZ.h = uA.h - uB.h;
+    return uZ.f16;
+
+}
+
+float16_t subj_f16_mul( float16_t a, float16_t b )
+{
+    union f16_h uA, uB, uZ;
+
+    uA.f16 = a;
+    uB.f16 = b;
+    uZ.h = uA.h * uB.h;
+    return uZ.f16;
+
+}
+
+#ifdef __STDC_VERSION__
+#if 199901L <= __STDC_VERSION__
+
+float16_t subj_f16_mulAdd( float16_t a, float16_t b, float16_t c )
+{
+    union f16_h uA, uB, uC, uZ;
+
+    uA.f16 = a;
+    uB.f16 = b;
+    uC.f16 = c;
+    uZ.h = fma( uA.h, uB.h, uC.h );
+    return uZ.f16;
+
+}
+
+#endif
+#endif
+
+float16_t subj_f16_div( float16_t a, float16_t b )
+{
+    union f16_h uA, uB, uZ;
+
+    uA.f16 = a;
+    uB.f16 = b;
+    uZ.h = uA.h / uB.h;
+    return uZ.f16;
+
+}
+
+float16_t subj_f16_rem( float16_t a, float16_t b )
+{
+    union f16_h uA, uB, uZ;
+
+    uA.f16 = a;
+    uB.f16 = b;
+    uZ.h = remainderf( uA.h, uB.h );
+    return uZ.f16;
+
+}
+
+float16_t subj_f16_sqrt( float16_t a )
+{
+    union f16_h uA, uZ;
+
+    uA.f16 = a;
+    uZ.h = sqrtf( uA.h );
+    return uZ.f16;
+
+}
+
+bool subj_f16_eq( float16_t a, float16_t b )
+{
+    union f16_h uA, uB;
+
+    uA.f16 = a;
+    uB.f16 = b;
+    return (uA.h == uB.h);
+
+}
+
+bool subj_f16_eq_signaling( float16_t a, float16_t b )
+{
+    union f16_h uA, uB;
+
+    uA.f16 = a;
+    uB.f16 = b;
+    return iseqsig( uA.h, uB.h );
+
+}
+
+bool subj_f16_le( float16_t a, float16_t b )
+{
+    union f16_h uA, uB;
+
+    uA.f16 = a;
+    uB.f16 = b;
+    return (uA.h <= uB.h);
+
+}
+
+bool subj_f16_le_quiet( float16_t a, float16_t b )
+{
+    union f16_h uA, uB;
+
+    uA.f16 = a;
+    uB.f16 = b;
+    return islessequal( uA.h, uB.h );
+
+}
+
+bool subj_f16_lt( float16_t a, float16_t b )
+{
+    union f16_h uA, uB;
+
+    uA.f16 = a;
+    uB.f16 = b;
+    return (uA.h < uB.h);
+
+}
+
+bool subj_f16_lt_quiet( float16_t a, float16_t b )
+{
+    union f16_h uA, uB;
+
+    uA.f16 = a;
+    uB.f16 = b;
+    return isless( uA.h, uB.h );
+
+}
+
+#endif
 
 #ifdef FLOAT64
 
@@ -330,6 +735,32 @@ float64_t subj_f32_to_f64( float32_t a )
 
 }
 
+#ifdef FLOAT16
+
+float64_t subj_f16_to_f64( float16_t a )
+{
+    union f16_h uA;
+    union f64_d uZ;
+
+    uA.f16 = a;
+    uZ.d = uA.h;
+    return uZ.f64;
+
+}
+
+float16_t subj_f64_to_f16( float64_t a )
+{
+    union f64_d uA;
+    union f16_h uZ;
+
+    uA.f64 = a;
+    uZ.h = uA.d;
+    return uZ.f16;
+
+}
+
+#endif
+
 uint_fast32_t subj_f64_to_ui32_rx_minMag( float64_t a )
 {
     union f64_d uA;
@@ -374,6 +805,66 @@ float32_t subj_f64_to_f32( float64_t a )
     uA.f64 = a;
     uZ.f = uA.d;
     return uZ.f32;
+
+}
+
+float64_t subj_f64_roundToInt_r_near_even( float64_t a )
+{
+    union f64_d uA, uZ;
+
+    uA.f64 = a;
+    uZ.d = __builtin_roundeven(uA.d);
+    return uZ.f64;
+
+}
+
+float64_t subj_f64_roundToInt_r_near_maxMag( float64_t a )
+{
+    union f64_d uA, uZ;
+
+    uA.f64 = a;
+    uZ.d = __builtin_round(uA.d);
+    return uZ.f64;
+
+}
+
+float64_t subj_f64_roundToInt_r_minMag( float64_t a )
+{
+    union f64_d uA, uZ;
+
+    uA.f64 = a;
+    uZ.d = __builtin_trunc(uA.d);
+    return uZ.f64;
+
+}
+
+float64_t subj_f64_roundToInt_r_min( float64_t a )
+{
+    union f64_d uA, uZ;
+
+    uA.f64 = a;
+    uZ.d = __builtin_floor(uA.d);
+    return uZ.f64;
+
+}
+
+float64_t subj_f64_roundToInt_r_max( float64_t a )
+{
+    union f64_d uA, uZ;
+
+    uA.f64 = a;
+    uZ.d = __builtin_ceil(uA.d);
+    return uZ.f64;
+
+}
+
+float64_t subj_f64_roundToInt_x( float64_t a )
+{
+    union f64_d uA, uZ;
+
+    uA.f64 = a;
+    uZ.d = __builtin_rint(uA.d);
+    return uZ.f64;
 
 }
 
@@ -439,6 +930,17 @@ float64_t subj_f64_div( float64_t a, float64_t b )
 
 }
 
+float64_t subj_f64_rem( float64_t a, float64_t b )
+{
+    union f64_d uA, uB, uZ;
+
+    uA.f64 = a;
+    uB.f64 = b;
+    uZ.d = remainder( uA.d, uB.d );
+    return uZ.f64;
+
+}
+
 float64_t subj_f64_sqrt( float64_t a )
 {
     union f64_d uA, uZ;
@@ -459,6 +961,16 @@ bool subj_f64_eq( float64_t a, float64_t b )
 
 }
 
+bool subj_f64_eq_signaling( float64_t a, float64_t b )
+{
+    union f64_d uA, uB;
+
+    uA.f64 = a;
+    uB.f64 = b;
+    return iseqsig( uA.d, uB.d );
+
+}
+
 bool subj_f64_le( float64_t a, float64_t b )
 {
     union f64_d uA, uB;
@@ -469,6 +981,16 @@ bool subj_f64_le( float64_t a, float64_t b )
 
 }
 
+bool subj_f64_le_quiet( float64_t a, float64_t b )
+{
+    union f64_d uA, uB;
+
+    uA.f64 = a;
+    uB.f64 = b;
+    return islessequal( uA.d, uB.d );
+
+}
+
 bool subj_f64_lt( float64_t a, float64_t b )
 {
     union f64_d uA, uB;
@@ -476,6 +998,16 @@ bool subj_f64_lt( float64_t a, float64_t b )
     uA.f64 = a;
     uB.f64 = b;
     return (uA.d < uB.d);
+
+}
+
+bool subj_f64_lt_quiet( float64_t a, float64_t b )
+{
+    union f64_d uA, uB;
+
+    uA.f64 = a;
+    uB.f64 = b;
+    return isless( uA.d, uB.d );
 
 }
 
@@ -682,6 +1214,19 @@ void subj_i64_to_f128M( int64_t a, float128_t *zPtr )
 
 }
 
+#ifdef FLOAT16
+
+void subj_f16_to_f128M( float16_t a, float128_t *zPtr )
+{
+    union f16_h uA;
+
+    uA.f16 = a;
+    *((long double *) zPtr) = uA.h;
+
+}
+
+#endif
+
 void subj_f32_to_f128M( float32_t a, float128_t *zPtr )
 {
     union f32_f uA;
@@ -707,30 +1252,43 @@ void subj_f64_to_f128M( float64_t a, float128_t *zPtr )
 uint_fast32_t subj_f128M_to_ui32_rx_minMag( const float128_t *aPtr )
 {
 
-    return *((const long double *) aPtr);
+    return (uint32_t)*((const long double *) aPtr);
 
 }
 
 uint_fast64_t subj_f128M_to_ui64_rx_minMag( const float128_t *aPtr )
 {
 
-    return *((const long double *) aPtr);
+    return (uint64_t)*((const long double *) aPtr);
 
 }
 
 int_fast32_t subj_f128M_to_i32_rx_minMag( const float128_t *aPtr )
 {
 
-    return *((const long double *) aPtr);
+    return (int32_t)*((const long double *) aPtr);
 
 }
 
 int_fast64_t subj_f128M_to_i64_rx_minMag( const float128_t *aPtr )
 {
 
-    return *((const long double *) aPtr);
+    return (int64_t)*((const long double *) aPtr);
 
 }
+
+#ifdef FLOAT16
+
+float16_t subj_f128M_to_f16( const float128_t *aPtr )
+{
+    union f16_h uZ;
+
+    uZ.h = *((const long double *) aPtr);
+    return uZ.f16;
+
+}
+
+#endif
 
 float32_t subj_f128M_to_f32( const float128_t *aPtr )
 {
@@ -753,6 +1311,66 @@ float64_t subj_f128M_to_f64( const float128_t *aPtr )
 }
 
 #endif
+
+void
+ subj_f128M_roundToInt_r_near_even(
+     const float128_t *aPtr, float128_t *zPtr )
+{
+
+    *((long double *) zPtr) =
+        __builtin_roundevenl(*((const long double *) aPtr));
+
+}
+
+void
+ subj_f128M_roundToInt_r_near_maxMag(
+     const float128_t *aPtr, float128_t *zPtr )
+{
+
+    *((long double *) zPtr) =
+        __builtin_roundl(*((const long double *) aPtr));
+
+}
+
+void
+ subj_f128M_roundToInt_r_minMag(
+     const float128_t *aPtr, float128_t *zPtr )
+{
+
+    *((long double *) zPtr) =
+        __builtin_truncl(*((const long double *) aPtr));
+
+}
+
+void
+ subj_f128M_roundToInt_r_min(
+     const float128_t *aPtr, float128_t *zPtr )
+{
+
+    *((long double *) zPtr) =
+        __builtin_floorl(*((const long double *) aPtr));
+
+}
+
+void
+ subj_f128M_roundToInt_r_max(
+     const float128_t *aPtr, float128_t *zPtr )
+{
+
+    *((long double *) zPtr) =
+        __builtin_ceill(*((const long double *) aPtr));
+
+}
+
+void
+ subj_f128M_roundToInt_x(
+     const float128_t *aPtr, float128_t *zPtr )
+{
+
+    *((long double *) zPtr) =
+        __builtin_rintl(*((const long double *) aPtr));
+
+}
 
 void
  subj_f128M_add(
@@ -818,6 +1436,16 @@ void
 
 }
 
+void
+ subj_f128M_rem(
+     const float128_t *aPtr, const float128_t *bPtr, float128_t *zPtr )
+{
+
+    *((long double *) zPtr) =
+        remainderl(*((const long double *) aPtr), *((const long double *) bPtr));
+
+}
+
 #ifdef __STDC_VERSION__
 #if 199901L <= __STDC_VERSION__
 
@@ -838,6 +1466,12 @@ bool subj_f128M_eq( const float128_t *aPtr, const float128_t *bPtr )
 
 }
 
+bool subj_f128M_eq_signaling( const float128_t *aPtr, const float128_t *bPtr )
+{
+    return iseqsig(*((const long double *) aPtr), *((const long double *) bPtr));
+
+}
+
 bool subj_f128M_le( const float128_t *aPtr, const float128_t *bPtr )
 {
 
@@ -845,10 +1479,24 @@ bool subj_f128M_le( const float128_t *aPtr, const float128_t *bPtr )
 
 }
 
+bool subj_f128M_le_quiet( const float128_t *aPtr, const float128_t *bPtr )
+{
+
+    return islessequal(*((const long double *) aPtr), *((const long double *) bPtr));
+
+}
+
 bool subj_f128M_lt( const float128_t *aPtr, const float128_t *bPtr )
 {
 
     return (*((const long double *) aPtr) < *((const long double *) bPtr));
+
+}
+
+bool subj_f128M_lt_quiet( const float128_t *aPtr, const float128_t *bPtr )
+{
+
+    return isless(*((const long double *) aPtr), *((const long double *) bPtr));
 
 }
 

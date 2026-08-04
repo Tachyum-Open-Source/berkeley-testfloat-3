@@ -214,6 +214,12 @@ float64_t
     /*------------------------------------------------------------------------
     *------------------------------------------------------------------------*/
  infProdArg:
+#ifdef cNaNprecedence
+    if ( ((expC == 0x7FF) && sigC) ) {
+        uiZ = 0;
+        goto propagateNaN_ZC;
+    }
+#endif
     if ( magBits ) {
         uiZ = packToF64UI( signZ, 0x7FF, 0 );
         if ( expC != 0x7FF ) goto uiZ;
